@@ -10,15 +10,21 @@ const serviceRoutes = require('./routes/services');
 const bookingRoutes = require('./routes/bookings');
 const disputeRoutes = require('./routes/disputes');
 const reviewRoutes = require('./routes/reviews');
-const { getAllowedOrigin } = require('./middleware/auth');
+const { isOriginAllowed } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
 
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: getAllowedOrigin(),
+    origin(origin, callback) {
+      if (isOriginAllowed(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Origin not allowed by CORS'));
+    },
     credentials: true,
   })
 );

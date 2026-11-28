@@ -4,19 +4,37 @@ const { sha256 } = require('../utils/authUtils');
 
 const SESSION_COOKIE_NAME = 'safartrust_session';
 
+function getAllowedOrigins() {
+  const raw = process.env.FRONTEND_ORIGIN || 'http://localhost:5174';
+  return raw
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
 function getAllowedOrigin() {
-  return process.env.FRONTEND_ORIGIN || 'http://localhost:5174';
+  return getAllowedOrigins()[0] || 'http://localhost:5174';
+}
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  const normalized = origin.trim().replace(/\/+$/, '');
+  return getAllowedOrigins().includes(normalized);
 }
 
 function requireAllowedOrigin(req, res, next) {
-  const allowedOrigin = getAllowedOrigin();
+  const allowedOrigins = getAllowedOrigins();
   const origin = req.get('origin');
   const referer = req.get('referer');
 
-  if (origin && origin !== allowedOrigin) {
+  if (origin && !isOriginAllowed(origin)) {
     return res.status(403).json({ error: 'Origin not allowed.' });
   }
-  if (!origin && referer && !referer.startsWith(allowedOrigin)) {
+  if (
+    !origin &&
+    referer &&
+    !allowedOrigins.some((allowed) => referer.startsWith(allowed))
+  ) {
     return res.status(403).json({ error: 'Origin not allowed.' });
   }
   return next();
@@ -70,6 +88,8 @@ function requireRole(...allowedRoles) {
 module.exports = {
   SESSION_COOKIE_NAME,
   getAllowedOrigin,
+  getAllowedOrigins,
+  isOriginAllowed,
   requireAllowedOrigin,
   requireAuth,
   requireRole,

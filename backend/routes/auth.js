@@ -40,10 +40,14 @@ const verifyLimiter = rateLimit({
 });
 
 function getSessionCookieOptions() {
+  const originEnv = process.env.FRONTEND_ORIGIN || '';
+  const isHttpsCrossSite =
+    process.env.NODE_ENV === 'production' || originEnv.startsWith('https://');
+
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: isHttpsCrossSite ? 'none' : 'lax',
+    secure: isHttpsCrossSite,
     path: '/',
     maxAge: SESSION_TTL_MS,
   };
