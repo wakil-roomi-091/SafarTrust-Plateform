@@ -1,0 +1,13 @@
+{
+  "name": "safartrust",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SafarTrust monorepo root entrypoint for backend deployment",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm --prefix backend install --omit=dev",
+    "start": "npm --prefix backend start"
+  }
+}

@@ -1,0 +1,11 @@
+.git
+node_modules
+**/node_modules
+.env
+**/.env
+!.env.example
+frontend/dist
+contracts/artifacts
+contracts/cache
+contracts/typechain-types
+*.log
