@@ -71,34 +71,23 @@ Each sub-project (`contracts/`, `backend/`, `frontend/`) maintains its own `pack
 
 ### 1. Backend (`backend/`)
 
-1. Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` and configure:
-   ```env
-   PORT=5001
-   RPC_URL=https://api.avax-test.network/ext/bc/C/rpc
-   MONGODB_URI=<your-mongodb-atlas-uri>
-   SESSION_SECRET=<random-secret>
-   AUTH_DOMAIN=localhost
-   FRONTEND_ORIGIN=http://localhost:5174
-   CONTRACT_ADDRESS=0xF073bE1Deb8aE399E641c223DC21f5Ebf1BB3b19
-   ```
-2. Install dependencies and start the server:
+1. Install dependencies and start the server:
    ```bash
    cd backend
    npm install
    npm run dev
    ```
-3. Verify health: `GET http://localhost:5001/health` → `{"status":"ok","database":"connected"}`.
+2. Verify health: `GET http://localhost:5001/health` → `{"status":"ok","database":"connected"}`.
 
 ### 2. Frontend (`frontend/`)
 
-1. Optionally set `VITE_API_URL=http://localhost:5001` and `VITE_CONTRACT_ADDRESS=0xF073bE1Deb8aE399E641c223DC21f5Ebf1BB3b19` in `frontend/.env`.
-2. Install dependencies and start Vite:
+1. Install dependencies and start Vite:
    ```bash
    cd frontend
    npm install
    npm run dev
    ```
-3. Open `http://localhost:5174` in Chrome with MetaMask installed.
+2. Open `http://localhost:5174` in Chrome with MetaMask installed.
 
 ### 3. MetaMask Avalanche Fuji Configuration
 
